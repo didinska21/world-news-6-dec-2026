@@ -73,4 +73,10 @@ The local kit is nested one level deeper than the original brief's shorthand pat
 node /home/hatch/workspace/makefun/news-image-20261206-kit/news-image-20261206-kit/cli/makefun.mjs check --kit /home/hatch/workspace/makefun/news-image-20261206-kit/news-image-20261206-kit --repo /home/hatch/workspace/makefun/news-image-06-dec --transcripts /dev/null
 ```
 
-`/dev/null` deliberately supplies no transcripts. A failure of `transcripts_present` is expected and is not a claim that the transcript gate passed. The parent session must bundle the real complete harness transcripts before submission. No transcript files have been manufactured, and no make.fun submission is performed by this build.
+Observed result: **4 passed, 1 failed, 2 skipped, 5 checked at submission**, exit status 1. The sole failure is the expected **`transcripts_present`** error because `/dev/null` is not a transcript upload. No other check failed. Competition opening, snapshot caps, MIT license and Node 22 entrypoint checks passed. Strategy-note and committed-secret checks skipped; public visibility, ownership, creation time, pushed commit and snapshot uniqueness are deferred to the server. This is an intake check, not a local image score or a passed transcript gate.
+
+The CLI also notes that this supplied kit is **level 123** while the site reports **level 131**. The exact supplied-kit command above was used; the parent can obtain the current kit before bundling the real transcripts.
+
+GitHub's API confirmed that the repository is **public**, was created **2026-12-06T05:33:48Z** (after the 00:00 UTC opening), uses default branch `main`, has homepage `https://make.fun/c/news-image-20261206` and topic `makefun`. The pushed branch SHA was compared with local HEAD. The README has distinct draft and revision commits: `bcf6c6c` and `d5d856a`.
+
+`/dev/null` deliberately supplies no transcripts. The parent session must bundle the real complete harness transcripts before submission. No transcript files have been manufactured, and no make.fun submission is performed by this build.
