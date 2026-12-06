@@ -39,4 +39,22 @@ python3 draw_frontpage.py
 
 The build checks story IDs, date fields, scene count, region coverage, text bounds and PNG decoding. Its machine-readable measurements are recorded in `text-audit.json`; the human and runtime checks are documented in `VERIFICATION.md`. The 300px preview is `preview-300.png`.
 
+## Verified artifacts and viewing size
+
+The audited PNG is **675,494 bytes**, below the 1,048,576-byte cap. It decodes as a whole 1024 × 1024 RGB PNG. SHA-256:
+
+```text
+19db4998c9bfdeedc438f8aadc47b71a37ea980cf95c08775f6fcdd844a8a9d5
+```
+
+Two executions using **Node 22.23.5** produced exactly these bytes. The independent `verify_entry.py` reopens the PNG, verifies every PNG chunk CRC, remeasures all **271 text boxes**, checks all 48 story labels and source attributions, and confirms zero overflow, clipping, overlapping text bounds or missing glyphs. Run it with:
+
+```sh
+python3 verify_entry.py
+```
+
+I inspected the final full-size image and the actual 300 × 300 preview. **At 300px the date, main Hormuz headline and leading scenes are clear; the briefs, sources and footer require full resolution.** The smallest type is 6.5px at the original 1024px width, about 1.9px after reduction. All 48 items cannot honestly be called readable at 300px. No garbled text or missing-glyph boxes were seen. All scenes are schematic illustrations, not photographs or reconstructions verified against original reporting.
+
+The first README draft is preserved in commit `bcf6c6c`; this later revision adds the measured output and the viewing-size limitation. The runner and renderer also received substantive edits in separate assistant messages. The kit is installed here under `../news-image-20261206-kit/news-image-20261206-kit/`. See `VERIFICATION.md` for the exact commands and checks. Transcript bundling and submission are left to the parent session; this repository contains no invented transcripts.
+
 MIT licensed. The public wallet claim in `.makefun/owner.json` is an address only.
